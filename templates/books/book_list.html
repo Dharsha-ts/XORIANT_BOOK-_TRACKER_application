@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Your books · Personal Book Tracker{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">YOUR READING LIFE</p>
+      <h1>Your books</h1>
+      <p class="muted">Keep track of what you want to read, are reading, and have finished.</p>
+    </div>
+    <a class="button" href="{% url 'book-create' %}">Add a book</a>
+  </div>
+
+  <section class="summary-grid" aria-label="Book counts">
+    <div class="summary-card"><strong>{{ book_counts.total }}</strong><span>Total books</span></div>
+    <div class="summary-card"><strong>{{ book_counts.want_to_read }}</strong><span>Want to read</span></div>
+    <div class="summary-card"><strong>{{ book_counts.reading }}</strong><span>Currently reading</span></div>
+    <div class="summary-card"><strong>{{ book_counts.read }}</strong><span>Finished</span></div>
+  </section>
+
+  {% if books %}
+    <section class="book-list" aria-label="Your book list">
+      {% for book in books %}
+        <article class="book-card">
+          <div class="book-main">
+            <div class="book-title-row">
+              <h2>{{ book.title }}</h2>
+              <span class="status status-{{ book.status }}">{{ book.get_status_display }}</span>
+            </div>
+            <p class="author">by {{ book.author }}</p>
+            {% if book.notes %}<p class="notes">{{ book.notes|linebreaksbr }}</p>{% endif %}
+          </div>
+          <div class="book-actions">
+            <a href="{% url 'book-update' book.pk %}">Edit</a>
+            <a class="danger-link" href="{% url 'book-delete' book.pk %}">Delete</a>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  {% else %}
+    <section class="empty-state">
+      <h2>Your reading list starts here</h2>
+      <p>You haven't added any books yet. Save a title you are excited to read.</p>
+      <a class="button" href="{% url 'book-create' %}">Add your first book</a>
+    </section>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Delete book · Personal Book Tracker{% endblock %}
+{% block content %}
+  <div class="form-panel">
+    <p class="eyebrow">REMOVE FROM YOUR LIBRARY</p>
+    <h1>Delete this book?</h1>
+    <p>Remove <strong>{{ object.title }}</strong> by {{ object.author }} from your tracker?</p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-actions">
+        <button class="button button-danger" type="submit">Delete book</button>
+        <a class="cancel-link" href="{% url 'book-list' %}">Keep it</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
